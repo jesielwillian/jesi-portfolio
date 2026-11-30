@@ -136,6 +136,25 @@
           "'": "&#39;",
         })[c],
     );
+  const translateError = (error) => {
+    const raw = String(error?.message || error || "").trim();
+    const normalized = raw.toLowerCase();
+    const known = [
+      [/invalid login credentials|invalid email or password/, "E-mail ou senha incorretos."],
+      [/email not confirmed/, "Confirme seu e-mail antes de entrar."],
+      [/user not found/, "Não existe uma conta com esse e-mail."],
+      [/too many requests|rate limit/, "Muitas tentativas. Aguarde alguns minutos e tente novamente."],
+      [/password should be at least|weak password/, "A senha não atende aos requisitos de segurança."],
+      [/duplicate key value|already exists/, "Já existe um registro com esses dados."],
+      [/row-level security|permission denied|not authorized|unauthorized/, "Você não tem permissão para realizar esta ação."],
+      [/networkerror|failed to fetch|fetch failed/, "Falha de conexão. Verifique sua internet e tente novamente."],
+      [/jwt expired|token has expired/, "Sua sessão expirou. Entre novamente no painel."],
+      [/invalid input syntax for type uuid/, "O identificador informado é inválido. Atualize a página e tente novamente."],
+      [/relation .* does not exist|table .* not found/, "A tabela necessária não foi encontrada no banco de dados. Verifique a configuração do Supabase."],
+    ];
+    const match = known.find(([pattern]) => pattern.test(normalized));
+    return match ? match[1] : "Ocorreu um erro ao concluir a operação. Tente novamente.";
+  };
   const toast = (msg) => {
     const el = $("#toast");
     el.textContent = msg;
@@ -175,7 +194,7 @@
       password: $("#loginPassword").value,
     });
     if (error) {
-      loginError.textContent = error.message;
+      loginError.textContent = translateError(error);
       return;
     }
     showApp();
@@ -216,7 +235,7 @@
     if (error) {
       messages = [];
       $("#messageRows").innerHTML =
-        `<tr><td colspan="5" class="empty">Tabela de mensagens indisponível. ${escapeHTML(error.message)}</td></tr>`;
+        `<tr><td colspan="5" class="empty">Tabela de mensagens indisponível. ${escapeHTML(translateError(error))}</td></tr>`;
       return;
     }
     messages = data || [];
@@ -312,7 +331,7 @@
         .from("portfolio_projects")
         .delete()
         .eq("id", del.dataset.delete);
-      if (error) toast(error.message);
+      if (error) toast(translateError(error));
       else {
         toast("Projeto excluído.");
         loadAll();
@@ -330,11 +349,17 @@
     }
     const md = e.target.closest("[data-message-delete]");
     if (md && confirm("Excluir esta mensagem?")) {
+      const messageId = md.dataset.messageDelete;
+      if (!messageId) {
+        toast("Não foi possível identificar a mensagem.");
+        return;
+      }
+
       const { error } = await supabase
         .from("portfolio_messages")
         .delete()
-        .eq("id", md.dataset.message);
-      if (error) toast(error.message);
+        .eq("id", messageId);
+      if (error) toast(translateError(error));
       else {
         toast("Mensagem excluída.");
         loadAll();
@@ -385,7 +410,7 @@
       ? await supabase.from("portfolio_projects").update(payload).eq("id", id)
       : await supabase.from("portfolio_projects").insert(payload);
     if (result.error) {
-      $("#projectFeedback").textContent = result.error.message;
+      $("#projectFeedback").textContent = translateError(result.error);
       return;
     }
     $("#projectDialog").close();

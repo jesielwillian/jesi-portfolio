@@ -233,7 +233,6 @@ const filterProjects = () => {
       ? "Mostrar menos projetos"
       : "Ver todos os projetos";
     projectsToggle.querySelector(".projects-more-arrow").classList.toggle("is-up", expanded);
-    projectsToggle.querySelector(".projects-more-total").textContent = String(matchingProjects.length).padStart(2, "0");
   }
 
   if (projectsCount) {

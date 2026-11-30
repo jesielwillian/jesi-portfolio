@@ -1688,7 +1688,7 @@ body.reveal-ready .reveal:not(.show) {
   display: grid;
   gap: 18px;
   grid-template-columns: repeat(4, 1fr);
-  margin-top: 104px;
+  margin-top: 36px;
 }
 
 /* ================================================================

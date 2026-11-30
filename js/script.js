@@ -186,29 +186,80 @@ if ("IntersectionObserver" in window) {
    ------------------------------------------------------------------------- */
 const filterButtons = $$(".filters button");
 const projectSearch = document.querySelector("#projectSearch");
-const projects = $$(".project");
+const projects = $$(".projects-grid .project");
+const projectsToggle = $("#projectsToggle");
+const projectsMore = $("#projectsMore");
+const projectsCount = $("#projectsCount");
+const PROJECTS_INITIAL_LIMIT = 4;
 let activeProjectFilter = "all";
-  // Aplica simultaneamente o filtro de categoria e a busca textual.
+let showAllProjects = false;
+
+/**
+ * Atualiza a listagem mantendo todos os projetos pesquisáveis e filtráveis.
+ * Na visualização inicial, exibe somente os quatro primeiros projetos.
+ */
 const filterProjects = () => {
-  const query = projectSearch?.value.trim().toLowerCase() || "";
-  projects.forEach((project) => {
+  const query = projectSearch?.value.trim().toLocaleLowerCase("pt-BR") || "";
+  const matchingProjects = projects.filter((project) => {
     const matchesCategory =
       activeProjectFilter === "all" ||
       project.dataset.category === activeProjectFilter;
     const matchesSearch =
-      !query || project.textContent.toLowerCase().includes(query);
-    project.style.display = matchesCategory && matchesSearch ? "block" : "none";
+      !query || project.textContent.toLocaleLowerCase("pt-BR").includes(query);
+    return matchesCategory && matchesSearch;
   });
+
+  const limitView = !showAllProjects && !query;
+  matchingProjects.forEach((project, index) => {
+    const visible = !limitView || index < PROJECTS_INITIAL_LIMIT;
+    project.hidden = !visible;
+    if (visible) project.classList.add("show");
+  });
+
+  projects.forEach((project) => {
+    if (!matchingProjects.includes(project)) project.hidden = true;
+  });
+
+  const hasMore = matchingProjects.length > PROJECTS_INITIAL_LIMIT;
+  if (projectsMore) {
+    projectsMore.hidden = !hasMore;
+    if (hasMore) projectsMore.classList.add("show");
+  }
+
+  if (projectsToggle) {
+    const expanded = showAllProjects && !query;
+    projectsToggle.setAttribute("aria-expanded", String(expanded));
+    projectsToggle.querySelector(".projects-more-label").textContent = expanded
+      ? "Mostrar menos projetos"
+      : "Ver todos os projetos";
+    projectsToggle.querySelector(".projects-more-arrow").classList.toggle("is-up", expanded);
+    projectsToggle.querySelector(".projects-more-total").textContent = String(matchingProjects.length).padStart(2, "0");
+  }
+
+  if (projectsCount) {
+    projectsCount.innerHTML = `<span>${String(matchingProjects.length).padStart(2, "0")}</span> ${matchingProjects.length === 1 ? "projeto encontrado" : "projetos no portfólio"}`;
+  }
 };
+
 filterButtons.forEach((button) => {
   button.addEventListener("click", () => {
     filterButtons.forEach((item) => item.classList.remove("active"));
     button.classList.add("active");
     activeProjectFilter = button.dataset.filter;
+    showAllProjects = false;
     filterProjects();
   });
 });
+
 projectSearch?.addEventListener("input", filterProjects);
+
+projectsToggle?.addEventListener("click", () => {
+  showAllProjects = !showAllProjects;
+  filterProjects();
+});
+
+// Estado inicial: quatro projetos em destaque.
+filterProjects();
 /* -------------------------------------------------------------------------
    7. MODAL DE PROJETO
    O conteúdo do modal é preenchido em js/modal.js.

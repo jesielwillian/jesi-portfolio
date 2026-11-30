@@ -187,77 +187,74 @@ if ("IntersectionObserver" in window) {
 const filterButtons = $$(".filters button");
 const projectSearch = document.querySelector("#projectSearch");
 const projects = $$(".projects-grid .project");
-const projectsToggle = $("#projectsToggle");
-const projectsMore = $("#projectsMore");
-const projectsCount = $("#projectsCount");
-const PROJECTS_INITIAL_LIMIT = 4;
+const projectsPagination = $("#projectsPagination");
+const projectsPageCount = $("#projectsPageCount");
+const projectsPrev = $("#projectsPrev");
+const projectsNext = $("#projectsNext");
+const PROJECTS_PER_PAGE = 4;
 let activeProjectFilter = "all";
-let showAllProjects = false;
+let currentProjectsPage = 0;
 
-/**
- * Atualiza a listagem mantendo todos os projetos pesquisáveis e filtráveis.
- * Na visualização inicial, exibe somente os quatro primeiros projetos.
- */
+/** Filtra os projetos e pagina os resultados em grupos de quatro. */
 const filterProjects = () => {
   const query = projectSearch?.value.trim().toLocaleLowerCase("pt-BR") || "";
   const matchingProjects = projects.filter((project) => {
-    const matchesCategory =
-      activeProjectFilter === "all" ||
-      project.dataset.category === activeProjectFilter;
-    const matchesSearch =
-      !query || project.textContent.toLocaleLowerCase("pt-BR").includes(query);
+    const matchesCategory = activeProjectFilter === "all" || project.dataset.category === activeProjectFilter;
+    const matchesSearch = !query || project.textContent.toLocaleLowerCase("pt-BR").includes(query);
     return matchesCategory && matchesSearch;
   });
 
-  const limitView = !showAllProjects && !query;
-  matchingProjects.forEach((project, index) => {
-    const visible = !limitView || index < PROJECTS_INITIAL_LIMIT;
+  const totalPages = Math.max(1, Math.ceil(matchingProjects.length / PROJECTS_PER_PAGE));
+  currentProjectsPage = Math.min(currentProjectsPage, totalPages - 1);
+  const start = currentProjectsPage * PROJECTS_PER_PAGE;
+  const end = Math.min(start + PROJECTS_PER_PAGE, matchingProjects.length);
+  const visibleProjects = new Set(matchingProjects.slice(start, end));
+
+  projects.forEach((project) => {
+    const visible = visibleProjects.has(project);
     project.hidden = !visible;
     if (visible) project.classList.add("show");
   });
 
-  projects.forEach((project) => {
-    if (!matchingProjects.includes(project)) project.hidden = true;
-  });
-
-  const hasMore = matchingProjects.length > PROJECTS_INITIAL_LIMIT;
-  if (projectsMore) {
-    projectsMore.hidden = !hasMore;
-    if (hasMore) projectsMore.classList.add("show");
+  if (projectsPagination) {
+    projectsPagination.hidden = matchingProjects.length <= PROJECTS_PER_PAGE;
+    if (matchingProjects.length > PROJECTS_PER_PAGE) projectsPagination.classList.add("show");
   }
 
-  if (projectsToggle) {
-    const expanded = showAllProjects && !query;
-    projectsToggle.setAttribute("aria-expanded", String(expanded));
-    projectsToggle.querySelector(".projects-more-label").textContent = expanded
-      ? "Mostrar menos projetos"
-      : "Ver todos os projetos";
-    projectsToggle.querySelector(".projects-more-arrow").classList.toggle("is-up", expanded);
+  if (projectsPageCount) {
+    projectsPageCount.textContent = matchingProjects.length
+      ? `${String(start + 1).padStart(2, "0")}–${String(end).padStart(2, "0")} de ${String(matchingProjects.length).padStart(2, "0")}`
+      : "00 projetos";
   }
 
-  if (projectsCount) {
-    projectsCount.innerHTML = `<span>${String(matchingProjects.length).padStart(2, "0")}</span> ${matchingProjects.length === 1 ? "projeto encontrado" : "projetos no portfólio"}`;
-  }
+  if (projectsPrev) projectsPrev.disabled = currentProjectsPage === 0;
+  if (projectsNext) projectsNext.disabled = currentProjectsPage >= totalPages - 1;
 };
+
+const changeProjectsPage = (direction) => {
+  currentProjectsPage += direction;
+  filterProjects();
+};
+
+projectsPrev?.addEventListener("click", () => changeProjectsPage(-1));
+projectsNext?.addEventListener("click", () => changeProjectsPage(1));
 
 filterButtons.forEach((button) => {
   button.addEventListener("click", () => {
     filterButtons.forEach((item) => item.classList.remove("active"));
     button.classList.add("active");
     activeProjectFilter = button.dataset.filter;
-    showAllProjects = false;
+    currentProjectsPage = 0;
     filterProjects();
   });
 });
 
-projectSearch?.addEventListener("input", filterProjects);
-
-projectsToggle?.addEventListener("click", () => {
-  showAllProjects = !showAllProjects;
+projectSearch?.addEventListener("input", () => {
+  currentProjectsPage = 0;
   filterProjects();
 });
 
-// Estado inicial: quatro projetos em destaque.
+// Estado inicial: quatro projetos por página.
 filterProjects();
 /* -------------------------------------------------------------------------
    7. MODAL DE PROJETO

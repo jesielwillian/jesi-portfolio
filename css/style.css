@@ -1688,6 +1688,7 @@ body.reveal-ready .reveal:not(.show) {
   display: grid;
   gap: 18px;
   grid-template-columns: repeat(4, 1fr);
+  margin-top: 104px;
 }
 
 /* ================================================================
@@ -2292,6 +2293,7 @@ footer {
   /* SERVICES */
   .services-grid {
     grid-template-columns: repeat(2, 1fr);
+    margin-top: 72px;
   }
 
   /* STAT */

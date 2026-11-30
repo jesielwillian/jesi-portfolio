@@ -349,20 +349,45 @@
     }
     const md = e.target.closest("[data-message-delete]");
     if (md && confirm("Excluir esta mensagem?")) {
-      const messageId = md.dataset.messageDelete;
-      if (!messageId) {
-        toast("Não foi possível identificar a mensagem.");
+      const messageId = md.dataset.messageDelete?.trim();
+
+      // Valida o UUID antes de consultar o banco.
+      const uuidPattern =
+        /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+      if (!messageId || !uuidPattern.test(messageId)) {
+        toast("Identificador da mensagem inválido. Atualize a página e tente novamente.");
         return;
       }
 
-      const { error } = await supabase
-        .from("portfolio_messages")
-        .delete()
-        .eq("id", messageId);
-      if (error) toast(translateError(error));
-      else {
-        toast("Mensagem excluída.");
-        loadAll();
+      md.disabled = true;
+      try {
+        // O select("id") permite confirmar que uma linha foi realmente excluída.
+        const { data, error } = await supabase
+          .from("portfolio_messages")
+          .delete()
+          .eq("id", messageId)
+          .select("id");
+
+        if (error) {
+          toast(translateError(error));
+          return;
+        }
+
+        if (!data || data.length === 0) {
+          toast("A mensagem não foi excluída. Verifique as permissões de exclusão no Supabase (RLS).");
+          return;
+        }
+
+        // Atualiza a interface somente depois da confirmação do banco.
+        messages = messages.filter((message) => String(message.id) !== messageId);
+        renderMessages();
+        renderStats();
+        toast("Mensagem excluída com sucesso.");
+      } catch (error) {
+        toast(translateError(error));
+      } finally {
+        md.disabled = false;
       }
     }
   });

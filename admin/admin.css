@@ -1155,10 +1155,13 @@ select option {
   -webkit-appearance: none;
   display: inline-grid;
   place-content: center;
+  place-items: center;
+  position: relative;
   flex: 0 0 14px;
   width: 14px;
   height: 14px;
   margin: 0;
+  padding: 0;
   border: 1px solid #45415f;
   border-radius: 5px;
   background: #0b0d16;
@@ -1168,11 +1171,14 @@ select option {
 
 .check-row input[type="checkbox"]::before {
   content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
   width: 7px;
   height: 4px;
   border: solid #fff;
   border-width: 0 0 2px 2px;
-  transform: rotate(-45deg) scale(0);
+  transform: translate(-50%, -60%) rotate(-45deg) scale(0);
   transform-origin: center;
   transition: transform .12s ease;
 }
@@ -1184,7 +1190,7 @@ select option {
 }
 
 .check-row input[type="checkbox"]:checked::before {
-  transform: rotate(-45deg) scale(1);
+  transform: translate(-50%, -60%) rotate(-45deg) scale(1);
 }
 
 .check-row input[type="checkbox"]:focus-visible {

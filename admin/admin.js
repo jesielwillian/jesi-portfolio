@@ -391,6 +391,22 @@
       }
     }
   });
+  // Controles personalizados do campo numérico Ano.
+  document.querySelectorAll("[data-number-step]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const input = button.closest(".number-input-wrap")?.querySelector('input[type="number"]');
+      if (!input || input.disabled) return;
+      const step = Number(input.step) || 1;
+      const min = input.min === "" ? -Infinity : Number(input.min);
+      const max = input.max === "" ? Infinity : Number(input.max);
+      const current = input.value === "" ? (button.dataset.numberStep === "up" ? min : max) : Number(input.value);
+      const next = Math.min(max, Math.max(min, current + (button.dataset.numberStep === "up" ? step : -step)));
+      input.value = Number.isFinite(next) ? String(next) : "";
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+      input.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+  });
+
   function openProject(p) {
     $("#projectForm").reset();
     $("#projectId").value = p?.id || "";

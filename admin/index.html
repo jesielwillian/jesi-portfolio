@@ -176,7 +176,15 @@
             <option value="published">Publicado</option>
           </select></label>
         <label>Identificação (ex.: WEBSITE · 2026)<input id="projectKicker" maxlength="60" placeholder="WEBSITE · 2026"></label>
-        <label>Ano<input id="projectYear" type="number" min="2000" max="2100" placeholder="2026"></label>
+        <label>Ano
+          <div class="number-input-wrap">
+            <input id="projectYear" type="number" min="2000" max="2100" step="1" placeholder="2026">
+            <span class="number-stepper">
+              <button type="button" class="number-step" data-number-step="up" aria-label="Aumentar ano"><i class="fa-solid fa-chevron-up"></i></button>
+              <button type="button" class="number-step" data-number-step="down" aria-label="Diminuir ano"><i class="fa-solid fa-chevron-down"></i></button>
+            </span>
+          </div>
+        </label>
         <label class="wide">Descrição curta (aparece no cartão)<textarea id="projectShortDescription" rows="2" maxlength="220" placeholder="Resumo que aparece abaixo do título"></textarea></label>
         <label class="wide">Descrição completa (abre no botão +)<textarea id="projectDescription" rows="4" placeholder="Conte detalhes sobre o projeto"></textarea></label>
         <label class="wide">Imagem de capa<input id="projectImageFile" type="file" accept="image/png,image/jpeg,image/webp"></label>

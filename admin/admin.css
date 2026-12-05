@@ -1605,3 +1605,31 @@ select option {
   object-position: center;
   background: #171a2a;
 }
+
+
+/* Campo Identificação: mantém o fundo escuro do painel inclusive ao digitar/autocompletar */
+#projectKicker,
+#projectKicker:hover,
+#projectKicker:focus,
+#projectKicker:active {
+  color: var(--text, #eef0ff) !important;
+  background-color: #0b0d16 !important;
+  caret-color: #c4b5fd;
+  color-scheme: dark;
+}
+
+#projectKicker::placeholder {
+  color: #777d98;
+  opacity: 1;
+}
+
+#projectKicker:-webkit-autofill,
+#projectKicker:-webkit-autofill:hover,
+#projectKicker:-webkit-autofill:focus,
+#projectKicker:-webkit-autofill:active {
+  -webkit-text-fill-color: #eef0ff !important;
+  -webkit-box-shadow: 0 0 0 1000px #0b0d16 inset !important;
+  box-shadow: 0 0 0 1000px #0b0d16 inset !important;
+  caret-color: #c4b5fd;
+  transition: background-color 99999s ease-out 0s;
+}

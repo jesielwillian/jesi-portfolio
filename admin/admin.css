@@ -600,9 +600,11 @@ a {
 }
 
 .project-card>img {
+  display: block;
   width: 100%;
   height: 155px;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: center;
   background: #171a2a
 }
 
@@ -1429,4 +1431,63 @@ select option {
   .custom-select-options { animation: none; }
   .status-indicator::before,
   .status-indicator::after { animation: none; }
+}
+
+
+/* Campo de upload de imagem personalizado no visual do painel */
+#projectImageFile {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 9px 10px;
+  color: var(--muted);
+  background: rgba(11, 13, 22, .78);
+  border: 1px solid rgba(139, 92, 246, .28);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+#projectImageFile:hover {
+  border-color: rgba(139, 92, 246, .72);
+  background: rgba(21, 24, 39, .95);
+}
+
+#projectImageFile:focus-visible {
+  outline: none;
+  border-color: #a78bfa;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, .18);
+}
+
+#projectImageFile::file-selector-button {
+  margin: 0 12px 0 0;
+  padding: 9px 14px;
+  color: #fff;
+  font: 700 12px "DM Sans", sans-serif;
+  letter-spacing: .15px;
+  background: linear-gradient(110deg, #7c3aed, #6366f1);
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 5px 16px rgba(99, 102, 241, .2);
+  transition: transform .2s ease, filter .2s ease, box-shadow .2s ease;
+}
+
+#projectImageFile:hover::file-selector-button {
+  filter: brightness(1.12);
+  box-shadow: 0 7px 20px rgba(99, 102, 241, .3);
+}
+
+#projectImageFile:active::file-selector-button {
+  transform: scale(.97);
+}
+
+@media (max-width: 520px) {
+  #projectImageFile {
+    font-size: 12px;
+  }
+  #projectImageFile::file-selector-button {
+    margin-right: 8px;
+    padding: 8px 10px;
+  }
 }

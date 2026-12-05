@@ -9,7 +9,11 @@
   const render = (rows) => {
     grid.innerHTML = rows.length ? rows.map(p => {
       const tech = Array.isArray(p.technologies) ? p.technologies : [];
-      const kicker = p.kicker || `${categoryNames[p.category] || 'PROJETO'}${p.project_year ? ` · ${p.project_year}` : ''}`;
+      const kickerBase = p.kicker || (categoryNames[p.category] || 'PROJETO');
+      const yearText = p.project_year ? String(p.project_year) : '';
+      const kicker = yearText && !String(kickerBase).includes(yearText)
+        ? `${kickerBase} · ${yearText}`
+        : kickerBase;
       return `<article class="project reveal" data-category="${esc(p.category || 'web')}">
         <div class="p3 project-image"><img loading="lazy" src="${esc(p.image_url || 'imagens/profile.webp')}" alt="${esc(p.image_alt || p.name)}">
           <button class="view-project" type="button" data-title="${esc(p.name)}" data-description="${esc(p.description || p.short_description || '')}" data-technologies="${esc(tech.join(', '))}">+</button>

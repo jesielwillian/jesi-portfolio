@@ -1108,6 +1108,9 @@ html {
 
 .modal-tags {
   margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .modal-tags em,

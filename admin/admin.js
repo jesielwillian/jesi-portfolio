@@ -273,7 +273,7 @@
       list
         .map(
           (p) =>
-            `<article class="project-card"><img src="${escapeHTML(p.image_url || "../imagens/profile.webp")}" alt=""><div class="project-content"><div class="project-meta"><span class="badge">${escapeHTML(p.category || "Projeto")}</span><span class="badge ${p.status}">${p.status === "published" ? "Publicado" : "Rascunho"}</span></div><h3>${escapeHTML(p.name)}</h3><p>${escapeHTML(p.description || "Sem descrição.")}</p><div class="card-actions"><button data-edit="${p.id}"><i class="fa-solid fa-pen"></i> Editar</button><button data-delete="${p.id}"><i class="fa-regular fa-trash-can"></i> Excluir</button></div></div></article>`,
+            `<article class="project-card"><img src="${escapeHTML(p.image_url || "../imagens/profile.webp")}" alt=""><div class="project-content"><div class="project-meta"><span class="badge">${escapeHTML(p.category || "Projeto")}</span><span class="badge ${p.status}">${p.status === "published" ? "Publicado" : "Rascunho"}</span></div><h3>${escapeHTML(p.name)}</h3><p>${escapeHTML(p.short_description || "Sem descrição curta.")}</p><div class="card-actions"><button data-edit="${p.id}"><i class="fa-solid fa-pen"></i> Editar</button><button data-delete="${p.id}"><i class="fa-regular fa-trash-can"></i> Excluir</button></div></div></article>`,
         )
         .join("") || '<div class="empty">Nenhum projeto encontrado.</div>';
     renderStats();

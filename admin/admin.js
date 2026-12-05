@@ -414,7 +414,8 @@
       ? "Editar projeto"
       : "Novo projeto";
     $("#projectName").value = p?.name || "";
-    $("#projectCategory").value = p?.category || "web";
+    const legacyCategory = { web: "institutional", wordpress: "institutional", other: "institutional" };
+    $("#projectCategory").value = legacyCategory[p?.category] || p?.category || "institutional";
     $("#projectStatus").value = p?.status || "draft";
     $("#projectCategory").dispatchEvent(new Event("change", { bubbles: true }));
     $("#projectStatus").dispatchEvent(new Event("change", { bubbles: true }));

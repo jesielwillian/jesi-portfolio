@@ -1107,7 +1107,12 @@ html {
 }
 
 .modal-tags {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   margin-top: 20px;
+  max-width: 100%;
 }
 
 .modal-tags em,

@@ -19,7 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     {
       index: "EXPERIÊNCIA 02",
-      period: "2023 — 2025",
+      period: "2024 — 2025",
       eyebrow: "EVOLUÇÃO TÉCNICA · PRODUTO DIGITAL",
       title: "Desenvolvedor Front-end",
       company: "Projetos para Web",
@@ -29,7 +29,7 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     {
       index: "EXPERIÊNCIA 03",
-      period: "2020 — 2022",
+      period: "2023 — 2024",
       eyebrow: "PRIMEIROS PASSOS · BASE PROFISSIONAL",
       title: "Desenvolvedor Web",
       company: "Freelancer",

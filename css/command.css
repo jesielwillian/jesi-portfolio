@@ -627,6 +627,21 @@ body.light .command-trigger {
   align-items: center;
 }
 
+/* Mantém os ícones da Hero com o mesmo acabamento dos ícones do rodapé. */
+.hero-social a {
+  background: rgba(255, 255, 255, 0.035);
+  border-radius: 11px;
+  color: var(--muted);
+  height: 39px;
+  width: 39px;
+}
+
+.hero-social a:hover {
+  background: rgba(99, 102, 241, 0.13);
+  color: var(--text);
+  transform: translateY(-3px);
+}
+
 .hero-social > span {
   color: var(--muted);
   font-size: 0.78rem;

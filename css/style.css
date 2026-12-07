@@ -4331,3 +4331,20 @@ html::-webkit-scrollbar-thumb:hover {
   color: var(--text-muted, #9ca3af);
   text-align: center;
 }
+
+/* ================================================================
+   LOGO RESPONSIVA À ROLAGEM
+   ================================================================ */
+.logo-img {
+  transition: width 0.3s ease, transform 0.3s ease;
+}
+
+.header.scrolled .logo-img {
+  width: 82px;
+}
+
+@media (max-width: 768px) {
+  .header.scrolled .logo-img {
+    width: 72px;
+  }
+}

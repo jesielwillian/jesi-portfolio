@@ -387,7 +387,9 @@ contactForm?.addEventListener("submit", async (event) => {
 const sections = $$("section[id]");
 window.addEventListener("scroll", () => {
   const position = window.scrollY; // Exibe o controle de retorno ao topo após a rolagem.
-  backTop?.classList.toggle("show", position > 500); // Realça o cabeçalho após o início da rolagem.
+  backTop?.classList.toggle("show", position > 500); // Exibe o controle de retorno ao topo.
+  // Reduz a logo ao descer e restaura o tamanho original ao voltar ao topo.
+  header?.classList.toggle("scrolled", position > 40);
   if (header) {
     header.style.borderBottomColor =
       position > 20 ? "var(--border)" : "transparent";

@@ -4334,17 +4334,21 @@ html::-webkit-scrollbar-thumb:hover {
 
 /* ================================================================
    LOGO RESPONSIVA À ROLAGEM
+   A escala visual não altera o espaço ocupado no cabeçalho,
+   mantendo o menu e os demais elementos totalmente estáveis.
    ================================================================ */
 .logo-img {
-  transition: width 0.3s ease, transform 0.3s ease;
+  transform: scale(1);
+  transform-origin: left center;
+  transition: transform 0.3s ease;
 }
 
 .header.scrolled .logo-img {
-  width: 82px;
+  transform: scale(0.6833);
 }
 
 @media (max-width: 768px) {
   .header.scrolled .logo-img {
-    width: 72px;
+    transform: scale(0.72);
   }
 }

@@ -1478,7 +1478,7 @@ html {
 }
 
 /* PAGINAÇÃO DOS PROJETOS */
-.projects-grid > .project[hidden] {
+.projects-grid>.project[hidden] {
   display: none !important;
 }
 
@@ -3995,7 +3995,6 @@ footer {
 }
 
 .timeline-arrow:focus-visible,
-.timeline-open:focus-visible,
 .experience-modal-close:focus-visible {
   outline: 2px solid #a5b4fc;
   outline-offset: 4px;
@@ -4003,31 +4002,6 @@ footer {
 
 .timeline-card:hover .timeline-arrow {
   transform: rotate(90deg);
-}
-
-.timeline-open {
-  align-items: center;
-  background: transparent;
-  border: 0;
-  color: #a5b4fc;
-  cursor: pointer;
-  display: inline-flex;
-  font: inherit;
-  font-size: .76rem;
-  font-weight: 500;
-  gap: 11px;
-  margin-top: 23px;
-  padding: 0;
-  transition: color .25s ease, gap .25s ease;
-}
-
-.timeline-open:hover {
-  color: #fff;
-  gap: 16px;
-}
-
-.timeline-open i {
-  font-size: .7rem;
 }
 
 .timeline-card:hover .timeline-arrow {
@@ -4283,10 +4257,6 @@ body.experience-modal-active {
     width: 32px;
   }
 
-  .timeline-open {
-    margin-top: 19px;
-  }
-
   .experience-modal {
     padding: 12px;
   }
@@ -4328,8 +4298,7 @@ body.experience-modal-active {
 @media (prefers-reduced-motion: reduce) {
 
   .experience-modal,
-  .experience-modal-panel,
-  .timeline-open {
+  .experience-modal-panel {
     transition: none;
   }
 }

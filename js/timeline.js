@@ -10,33 +10,51 @@ document.addEventListener("DOMContentLoaded", () => {
     {
       index: "EXPERIÊNCIA 01",
       period: "2026 — ATUAL",
-      eyebrow: "EXPERIÊNCIA ATUAL · CONSTRUÇÃO E EVOLUÇÃO",
-      title: "Desenvolvedor Front-end Sênior",
+      eyebrow: "EXPERIÊNCIA ATUAL · INTERFACES E EXPERIÊNCIAS DIGITAIS",
+      title: "Desenvolvedor Front-end",
       company: "Projetos independentes",
-      description: "Atuação na criação e evolução de experiências digitais, conectando interface, usabilidade e performance. O trabalho envolve transformar objetivos em páginas claras, responsivas e consistentes em diferentes dispositivos.",
-      focus: ["Criação de interfaces e páginas responsivas", "Desenvolvimento de sites institucionais e landing pages", "Implementação e personalização de soluções WordPress"],
-      skills: ["Front-end", "UI Design", "WordPress", "Responsividade"]
+      description:
+        "Atuação no desenvolvimento de interfaces modernas e responsivas, transformando conceitos e necessidades em experiências digitais funcionais. O trabalho envolve implementação de layouts, interações e componentes, com foco em usabilidade, acessibilidade e performance.",
+      focus: [
+        "Desenvolvimento de interfaces e páginas responsivas",
+        "Criação de sites institucionais e landing pages",
+        "Implementação de interações e componentes reutilizáveis",
+        "Otimização de performance e experiência do usuário",
+      ],
+      skills: ["HTML5", "CSS3", "JavaScript", "UI Design", "Responsividade"],
     },
     {
       index: "EXPERIÊNCIA 02",
       period: "2024 — 2025",
-      eyebrow: "EVOLUÇÃO TÉCNICA · PRODUTO DIGITAL",
-      title: "Desenvolvedor Front-end",
+      eyebrow: "EVOLUÇÃO TÉCNICA · LÓGICA E SISTEMAS WEB",
+      title: "Desenvolvedor Back-end",
       company: "Projetos para Web",
-      description: "Etapa dedicada à construção de interfaces para a web e ao aprofundamento das práticas de desenvolvimento front-end. O foco esteve em criar experiências adaptáveis, organizar componentes e conectar interfaces a serviços por APIs.",
-      focus: ["Construção de páginas e componentes web", "Adaptação de interfaces para diferentes telas", "Integração de interfaces com APIs"],
-      skills: ["HTML", "CSS", "JavaScript", "APIs", "UI"]
+      description:
+        "Etapa dedicada ao desenvolvimento da estrutura interna de aplicações web, trabalhando com lógica de programação, processamento de dados e comunicação entre sistemas. O foco esteve na construção de funcionalidades, integração de APIs e gerenciamento de informações no servidor.",
+      focus: [
+        "Desenvolvimento da lógica e funcionalidades de aplicações",
+        "Criação e integração de APIs e serviços web",
+        "Gerenciamento e manipulação de dados",
+        "Implementação de autenticação e regras de negócio",
+      ],
+      skills: ["Back-end", "PHP", "JavaScript", "APIs REST", "Banco de dados"],
     },
     {
       index: "EXPERIÊNCIA 03",
       period: "2023 — 2024",
-      eyebrow: "PRIMEIROS PASSOS · BASE PROFISSIONAL",
-      title: "Desenvolvedor Web",
+      eyebrow: "PRIMEIROS PASSOS · DESENVOLVIMENTO WORDPRESS",
+      title: "Desenvolvedor WordPress",
       company: "Freelancer",
-      description: "O início da jornada com projetos para a web, explorando estrutura, estilo e interação. Uma fase de aprendizado prático, contato com diferentes necessidades e formação da base para os projetos seguintes.",
-      focus: ["Criação de websites para diferentes segmentos", "Estruturação de páginas e conteúdo", "Desenvolvimento da base técnica em web"],
-      skills: ["Websites", "HTML", "CSS", "JavaScript", "Freelancer"]
-    }
+      description:
+        "Início da jornada profissional com criação e desenvolvimento de websites utilizando WordPress. Uma fase dedicada à construção de páginas, personalização de temas, configuração de plugins e adaptação de layouts para diferentes segmentos e necessidades.",
+      focus: [
+        "Criação de websites institucionais e comerciais",
+        "Personalização de temas e plugins WordPress",
+        "Desenvolvimento e configuração de páginas",
+        "Adaptação de layouts para dispositivos móveis",
+      ],
+      skills: ["WordPress", "PHP", "Elementor", "HTML", "CSS"],
+    },
   ];
 
   const fields = {
@@ -48,7 +66,7 @@ document.addEventListener("DOMContentLoaded", () => {
     description: document.getElementById("experienceModalDescription"),
     focus: document.getElementById("experienceModalFocus"),
     skills: document.getElementById("experienceModalSkills"),
-    count: document.getElementById("experienceModalCount")
+    count: document.getElementById("experienceModalCount"),
   };
 
   let previousFocus = null;
@@ -64,16 +82,20 @@ document.addEventListener("DOMContentLoaded", () => {
     fields.company.textContent = item.company;
     fields.description.textContent = item.description;
     fields.count.textContent = String(index + 1).padStart(2, "0") + " / 03";
-    fields.focus.replaceChildren(...item.focus.map((value) => {
-      const li = document.createElement("li");
-      li.textContent = value;
-      return li;
-    }));
-    fields.skills.replaceChildren(...item.skills.map((value) => {
-      const span = document.createElement("span");
-      span.textContent = value;
-      return span;
-    }));
+    fields.focus.replaceChildren(
+      ...item.focus.map((value) => {
+        const li = document.createElement("li");
+        li.textContent = value;
+        return li;
+      }),
+    );
+    fields.skills.replaceChildren(
+      ...item.skills.map((value) => {
+        const span = document.createElement("span");
+        span.textContent = value;
+        return span;
+      }),
+    );
     modal.classList.add("is-open");
     modal.setAttribute("aria-hidden", "false");
     document.body.classList.add("experience-modal-active");
@@ -88,9 +110,11 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   document.querySelectorAll(".timeline-card").forEach((card, index) => {
-    card.querySelectorAll(".timeline-arrow, .timeline-open").forEach((button) => {
-      button.addEventListener("click", () => openExperience(index, button));
-    });
+    card
+      .querySelectorAll(".timeline-arrow, .timeline-open")
+      .forEach((button) => {
+        button.addEventListener("click", () => openExperience(index, button));
+      });
   });
 
   modal.querySelectorAll("[data-close-experience]").forEach((element) => {
@@ -98,6 +122,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && modal.classList.contains("is-open")) closeExperience();
+    if (event.key === "Escape" && modal.classList.contains("is-open"))
+      closeExperience();
   });
 });

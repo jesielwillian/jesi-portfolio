@@ -1,6 +1,5 @@
 <div align="center">
   <img src="imagens/logo.png" alt="Logo Jesi" width="112" />
-  <h1>Jesi — Portfólio Profissional</h1>
   <p><strong>Design com propósito. Código com qualidade. Experiências que conectam.</strong></p>
   <p>Portfólio de <strong>Jesiel Vieira</strong> · Desenvolvedor Front-end</p>
   <p>

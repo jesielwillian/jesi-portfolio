@@ -1,6 +1,5 @@
 <div align="center">
   <img src="imagens/logo.png" alt="Logo Jesi" width="112" />
-  <h1>Jesi — Portfólio Profissional</h1>
   <p><strong>Design com propósito. Código com qualidade. Experiências que conectam.</strong></p>
   <p>Portfólio de <strong>Jesiel Vieira</strong> · Desenvolvedor Front-end</p>
   <p>
@@ -43,65 +42,6 @@ A interface combina identidade visual escura com detalhes em violeta, animaçõe
 - **FAQ e contato:** perguntas frequentes e formulário conectado ao Supabase.
 - **Currículo:** botão para baixar o arquivo `jesi-curriculo.pdf`.
 - **Experiência personalizada:** alternância entre tema claro e escuro, animações, menu responsivo e paleta de comandos com `Ctrl + K` (ou `⌘ + K` no macOS).
-
-## <img src="https://api.iconify.design/lucide/gallery-vertical-end.svg?color=%238B5CF6" width="19" height="19" align="absmiddle" alt="gallery-vertical-end" /> Projetos apresentados
-
-Alguns trabalhos cadastrados como projetos iniciais no banco de dados do portfólio:
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://projeto-nexuslog.vercel.app/">
-        <img src="imagens/nexus.webp" alt="Prévia do projeto Nexus Log" width="100%" />
-      </a>
-      <h3><a href="https://projeto-nexuslog.vercel.app/">Nexus Log</a></h3>
-      <p>Website institucional para uma transportadora, com foco na apresentação dos serviços e da empresa.</p>
-      <sub>HTML5 · CSS3 · JavaScript</sub>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://projeto-passo.vercel.app/">
-        <img src="imagens/passo.webp" alt="Prévia do projeto Passo Labs" width="100%" />
-      </a>
-      <h3><a href="https://projeto-passo.vercel.app/">Passo Labs</a></h3>
-      <p>Website para uma marca do segmento de tênis esportivos, com apresentação de produtos e identidade própria.</p>
-      <sub>HTML5 · CSS3 · JavaScript</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://projeto-petlove.vercel.app/">
-        <img src="imagens/petlove.webp" alt="Prévia do projeto Petlove" width="100%" />
-      </a>
-      <h3><a href="https://projeto-petlove.vercel.app/">Petlove</a></h3>
-      <p>Website para pet shop, com apresentação de produtos, serviços e informações para tutores de animais.</p>
-      <sub>HTML5 · CSS3 · JavaScript</sub>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://projeto-supercar.vercel.app/">
-        <img src="imagens/supercar.webp" alt="Prévia da Galeria de Supercarros" width="100%" />
-      </a>
-      <h3><a href="https://projeto-supercar.vercel.app/">Galeria de Supercarros</a></h3>
-      <p>Galeria interativa com fichas técnicas, animações e navegação responsiva em uma apresentação visual premium.</p>
-      <sub>HTML · CSS · JavaScript · Tailwind CSS · Python · Flask · SQLite</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://mercado-jesi.vercel.app/">
-        <img src="imagens/mercado-jesi.webp" alt="Prévia do projeto Mercado Jesi" width="100%" />
-      </a>
-      <h3><a href="https://mercado-jesi.vercel.app/">Mercado Jesi</a></h3>
-      <p>Plataforma para o segmento supermercadista, com catálogo de produtos, categorias e ofertas.</p>
-      <sub>HTML5 · CSS3 · JavaScript</sub>
-    </td>
-    <td width="50%" valign="middle" align="center">
-      <img src="imagens/logo.png" alt="Jesi" width="90" />
-      <p><strong>Mais projetos e atualizações</strong></p>
-      <p>Confira a seção de projetos no portfólio para acompanhar os trabalhos publicados.</p>
-      <a href="https://github.com/jesielwillian">Explorar GitHub</a>
-    </td>
-  </tr>
-</table>
 
 ## <img src="https://api.iconify.design/lucide/briefcase-business.svg?color=%238B5CF6" width="19" height="19" align="absmiddle" alt="briefcase-business" /> Serviços em destaque
 
